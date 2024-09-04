@@ -33,7 +33,7 @@ public func leven(firstString: String, secondString: String): Int64 {
 
     var distanceArray = Array<Int64>(firstLength, item: 0)
     var firstCharCodeArray = Array<Rune>(firstLength, item: r'0')
-    var secondCurrChaeCode: Rune
+    var secondCurrCharCode: Rune
     var result = 0
     var temp = 0;
     var temp2 = 0;
@@ -46,13 +46,13 @@ public func leven(firstString: String, secondString: String): Int64 {
         distanceArray[index - 1] = index
     }
     while (index2 < secondLength) {
-        secondCurrChaeCode = finalSecondArray[start + index2]
+        secondCurrCharCode = finalSecondArray[start + index2]
         temp = index2
         index2++
         result = index2
         index = 0
         while (index < firstLength) {
-            if (secondCurrChaeCode == firstCharCodeArray[index]) {
+            if (secondCurrCharCode == firstCharCodeArray[index]) {
                 temp2 = temp
             } else {
                 temp2 = temp + 1
