@@ -4,7 +4,7 @@
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.1.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.54.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-80.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
@@ -38,7 +38,8 @@
 |
 └── src
     ├── leven.cj           # 核心代码
-    └── leven_test.cj      # 测试代码
+    └── test
+        └── leven_test.cj      # 测试代码
 ```
 
 ### 2.2 接口说明
@@ -55,7 +56,7 @@ cjpm build
 
 #### 3.2.1 测量两个纯英文字符串之间的差异
 ```cangjie
-import leven4cj
+import leven4cj.*
 
 main(): Int64 {
     var diff1 = leven("a","b")
@@ -72,7 +73,7 @@ main(): Int64 {
 
 #### 3.2.2 测量两个中文字符串之间的差异
 ```cangjie
-import leven4cj
+import leven4cj.*
 
 main(): Int64 {
     var diff1 = leven("因为我是中国人所以我会说中文", "因为我是英国人所以我会说英文")
