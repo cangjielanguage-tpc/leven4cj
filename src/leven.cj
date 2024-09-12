@@ -31,8 +31,8 @@ public func leven(firstString: String, secondString: String): Int64 {
         return secondLength;
     }
 
-    var distanceArray = Array<Int64>(firstLength, item: 0)
-    var firstCharCodeArray = Array<Rune>(firstLength, item: r'0')
+    var distanceArray = Array<Int64>(firstLength, repeat: 0)
+    var firstCharCodeArray = Array<Rune>(firstLength, repeat: r'0')
     var secondCurrCharCode: Rune
     var result = 0
     var temp = 0;
