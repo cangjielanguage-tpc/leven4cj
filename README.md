@@ -42,8 +42,6 @@
         └── leven_test.cj      # 测试代码
 ```
 
-### 2.2 接口说明
-
 ## <img alt="" src="./doc/readme-image/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
 
 ### 3.1 编译构建（Win/Linux/Mac）

@@ -1,80 +1,41 @@
 package leven4cj
 
 public func leven(firstString: String, secondString: String): Int64 {
-    var firstRuneArray = firstString.toRuneArray()
-    var secondRuneArray = secondString.toRuneArray()
-    if (firstRuneArray == secondRuneArray) {
+   
+    if (firstString == secondString) {
         return 0
     }
+    if (firstString.isEmpty()) {
+        return secondString.size
+    }
+    if (secondString.isEmpty()) {
+        return firstString.size
+    }
+    
+    let firstRuneArray = firstString.toRuneArray()
+    let secondRuneArray = secondString.toRuneArray()
+    let dynamicTable = Array(firstRuneArray.size + 1, {_ => Array(secondRuneArray.size + 1, repeat: 0)})
 
-    var finalFirstArray = firstRuneArray
-    var finalSecondArray = secondRuneArray
-    if (firstRuneArray.size > secondRuneArray.size) {
-        finalFirstArray = secondRuneArray
-        finalSecondArray = firstRuneArray
+    for (i in 0..=firstRuneArray.size) {
+        dynamicTable[i][0] = i
+    }
+    for (j in 0..=secondRuneArray.size) {
+        dynamicTable[0][j] = j
     }
 
-    var firstLength = finalFirstArray.size;
-    var secondLength = finalSecondArray.size;
-    while (firstLength > 0 && (finalFirstArray[firstLength - 1] == finalSecondArray[secondLength - 1])) {
-        firstLength--;
-        secondLength--;
-    }
-    var start = 0;
-    while (start < firstLength && (finalFirstArray[start] == finalSecondArray[start])) {
-        start++;
-    }
-    firstLength -= start
-    secondLength -= start
-
-    if (firstLength == 0) {
-        return secondLength;
-    }
-
-    var distanceArray = Array<Int64>(firstLength, repeat: 0)
-    var firstCharCodeArray = Array<Rune>(firstLength, repeat: r'0')
-    var secondCurrCharCode: Rune
-    var result = 0
-    var temp = 0;
-    var temp2 = 0;
-    var index = 0;
-    var index2 = 0;
-
-    while (index < firstLength) {
-        firstCharCodeArray[index] = finalFirstArray[start + index]
-        index++;
-        distanceArray[index - 1] = index
-    }
-    while (index2 < secondLength) {
-        secondCurrCharCode = finalSecondArray[start + index2]
-        temp = index2
-        index2++
-        result = index2
-        index = 0
-        while (index < firstLength) {
-            if (secondCurrCharCode == firstCharCodeArray[index]) {
-                temp2 = temp
+    for (i in 1..=firstRuneArray.size) {
+        for (j in 1..=secondRuneArray.size) {
+            if (firstRuneArray[i - 1] == secondRuneArray[j - 1]) {
+                dynamicTable[i][j] = dynamicTable[i - 1][j - 1]
             } else {
-                temp2 = temp + 1
+                let insert = dynamicTable[i][j - 1] + 1
+                let delete = dynamicTable[i - 1][j] + 1
+                let substitute = dynamicTable[i - 1][j - 1] + 1
+
+                dynamicTable[i][j] = min(min(insert, delete), substitute)
             }
-            temp = distanceArray[index]
-            if (temp > result) {
-                if (temp2 > result) {
-                    distanceArray[index] = result + 1
-                } else {
-                    distanceArray[index] = temp2
-                }
-            } else {
-                if (temp2 > temp) {
-                    distanceArray[index] = temp + 1
-                } else {
-                    distanceArray[index] = temp2
-                }
-            }
-            result = distanceArray[index]
-            index++;
         }
     }
 
-    return result;
+    return dynamicTable[firstRuneArray.size][secondRuneArray.size]
 }
