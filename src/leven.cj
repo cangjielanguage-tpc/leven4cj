@@ -1,5 +1,7 @@
 package leven4cj
 
+import std.math.*
+
 public func leven(firstString: String, secondString: String): Int64 {
    
     if (firstString == secondString) {
@@ -14,7 +16,7 @@ public func leven(firstString: String, secondString: String): Int64 {
     
     let firstRuneArray = firstString.toRuneArray()
     let secondRuneArray = secondString.toRuneArray()
-    let dynamicTable = Array(firstRuneArray.size + 1, {_ => Array(secondRuneArray.size + 1, repeat: 0)})
+    let dynamicTable = Array(firstRuneArray.size + 1, {_ => Array(secondRuneArray.size + 1, item: 0)})
 
     for (i in 0..=firstRuneArray.size) {
         dynamicTable[i][0] = i
