@@ -26,5 +26,7 @@ class levenTest {
 
         @Assert(leven("因为我是中国人所以我会说中文", "因为我是英国人所以我会说英文"), 2)
         @Assert(leven("hello你好","helle我好"),2)
+
+        
     }
 }
