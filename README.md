@@ -4,7 +4,7 @@
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.1.1-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.53.18-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-90.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
@@ -49,33 +49,47 @@
 ```shell
 cjpm build
 ```
+### 3.2 依赖引入
 
-### 3.2 功能示例
+在cjpm.toml文件中添加下面这句话，执行`cjpm update`即可使用
+```shell
+[dependencies]
+leven4cj = { git = "https://gitcode.com/Cangjie-TPC/leven4cj.git", branch = "0.53.18" }
+```
+### 3.3 接口介绍
+|  函数   |  介绍  |
+|  :----:  | :----:  |
+|  leven(String, String) : Int64  | 计算两个字符串的距离 |
+### 3.4 功能示例
 
-#### 3.2.1 测量两个纯英文字符串之间的差异
+#### 3.4.1 测量两个纯英文字符串之间的差异
 ```cangjie
 import leven4cj.*
 
 main(): Int64 {
     var diff1 = leven("a","b")
-    println("a和b之间相差${diff1}个字符"); //a和b之间相差1个字符
+    println("a和b之间相差${diff1}个字符"); 
+    //a和b之间相差1个字符
     
     var diff2 = leven("kitten","sitting")
-    println("kitten和sitting之间相差${diff2}个字符"); //kitten和sitting之间相差3个字符
+    println("kitten和sitting之间相差${diff2}个字符"); 
+    //kitten和sitting之间相差3个字符
 
     var diff3 = leven("xabxcdxxefxgx", "abcdefg")
-    println("xabxcdxxefxgx和abcdefg之间相差${diff3}个字符"); //xabxcdxxefxgx和abcdefg之间相差6个字符
+    println("xabxcdxxefxgx和abcdefg之间相差${diff3}个字符"); 
+    //xabxcdxxefxgx和abcdefg之间相差6个字符
     return 0
 }
 ```
 
-#### 3.2.2 测量两个中文字符串之间的差异
+#### 3.4.2 测量两个中文字符串之间的差异
 ```cangjie
 import leven4cj.*
 
 main(): Int64 {
     var diff1 = leven("因为我是中国人所以我会说中文", "因为我是英国人所以我会说英文")
-    println("“因为我是中国人所以我会说中文”和“因为我是英国人所以我会说英文”之间相差${diff1}个字符");  //“因为我是中国人所以我会说中文”和“因为我是英国人所以我会说英文”之间相差2个字符
+    println("“因为我是中国人所以我会说中文”和“因为我是英国人所以我会说英文”之间相差${diff1}个字符");  
+    //“因为我是中国人所以我会说中文”和“因为我是英国人所以我会说英文”之间相差2个字符
     
     return 0
 }
