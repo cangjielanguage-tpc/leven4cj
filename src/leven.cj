@@ -2,20 +2,27 @@ package leven4cj
 
 import std.math.*
 
-public func leven(firstString: String, secondString: String): Int64 {
-   
-    if (firstString == secondString) {
+public func leven(firstString: String, secondString: String, insertCost!: Int64 = 1, deleteCost!: Int64 = 1,
+    substituteCost!: Int64 = 1, ignoreCase!: Bool = false): Int64 {
+    var first = firstString
+    var second = secondString
+    if (first == second) {
         return 0
     }
-    if (firstString.isEmpty()) {
-        return secondString.size
+    if (first.isEmpty()) {
+        return second.size
     }
-    if (secondString.isEmpty()) {
-        return firstString.size
+    if (second.isEmpty()) {
+        return first.size
+    }
+
+    if(ignoreCase){
+        first = first.toAsciiLower()
+        second = second.toAsciiLower()
     }
     
-    let firstRuneArray = firstString.toRuneArray()
-    let secondRuneArray = secondString.toRuneArray()
+    let firstRuneArray = first.toRuneArray()
+    let secondRuneArray = second.toRuneArray()
     let dynamicTable = Array(firstRuneArray.size + 1, {_ => Array(secondRuneArray.size + 1, item: 0)})
 
     for (i in 0..=firstRuneArray.size) {
@@ -30,9 +37,9 @@ public func leven(firstString: String, secondString: String): Int64 {
             if (firstRuneArray[i - 1] == secondRuneArray[j - 1]) {
                 dynamicTable[i][j] = dynamicTable[i - 1][j - 1]
             } else {
-                let insert = dynamicTable[i][j - 1] + 1
-                let delete = dynamicTable[i - 1][j] + 1
-                let substitute = dynamicTable[i - 1][j - 1] + 1
+                let insert = dynamicTable[i][j - 1] + insertCost
+                let delete = dynamicTable[i - 1][j] + deleteCost
+                let substitute = dynamicTable[i - 1][j - 1] + substituteCost
 
                 dynamicTable[i][j] = min(min(insert, delete), substitute)
             }
