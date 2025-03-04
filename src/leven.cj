@@ -16,11 +16,11 @@ public func leven(firstString: String, secondString: String, insertCost!: Int64 
         return first.size
     }
 
-    if(ignoreCase){
+    if (ignoreCase) {
         first = first.toAsciiLower()
         second = second.toAsciiLower()
     }
-    
+
     let firstRuneArray = first.toRuneArray()
     let secondRuneArray = second.toRuneArray()
     let dynamicTable = Array(firstRuneArray.size + 1, {_ => Array(secondRuneArray.size + 1, repeat: 0)})
@@ -49,8 +49,8 @@ public func leven(firstString: String, secondString: String, insertCost!: Int64 
     return dynamicTable[firstRuneArray.size][secondRuneArray.size]
 }
 
-public func leven(firstString: String, secondString: String, insertCost!: Float64 = 1.0, deleteCost!: Float64 = 1.0,
-    substituteCost!: Float64 = 1.0, ignoreCase!: Bool = false): Float64 {
+public func leven(firstString: String, secondString: String, supportFloat: Bool, insertCost!: Float64 = 1.0,
+    deleteCost!: Float64 = 1.0, substituteCost!: Float64 = 1.0, ignoreCase!: Bool = false): Float64 {
     var first = firstString
     var second = secondString
     if (first == second) {
@@ -63,11 +63,11 @@ public func leven(firstString: String, secondString: String, insertCost!: Float6
         return Float64(first.size)
     }
 
-    if(ignoreCase){
+    if (ignoreCase) {
         first = first.toAsciiLower()
         second = second.toAsciiLower()
     }
-    
+
     let firstRuneArray = first.toRuneArray()
     let secondRuneArray = second.toRuneArray()
     let dynamicTable = Array(firstRuneArray.size + 1, {_ => Array(secondRuneArray.size + 1, repeat: 0.0)})
