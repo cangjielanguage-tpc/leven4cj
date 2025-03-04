@@ -3,6 +3,7 @@ package leven4cj.test
 import std.unittest.*
 import std.unittest.testmacro.*
 import leven4cj.*
+import std.reflect.*
 
 @Test
 class levenTest {
@@ -26,5 +27,8 @@ class levenTest {
 
         @Assert(leven("因为我是中国人所以我会说中文", "因为我是英国人所以我会说英文"), 2)
         @Assert(leven("hello你好","helle我好"),2)
+
+        println(TypeInfo.of(leven("","")))
+        println(TypeInfo.of(leven("","",true)))
     }
 }
