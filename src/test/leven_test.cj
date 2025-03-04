@@ -21,6 +21,8 @@ class levenTest {
         @Assert(leven("sturgeon", "urgently"), 6)
         @Assert(leven("levenshtein", "frankenstein"), 6)
         @Assert(leven("distance", "difference"), 5)
+        @Assert(leven("Apple","apple"),1)
+        @Assert(leven("Apple","apple",ignoreCase:true),0)
 
         @Assert(leven("因为我是中国人所以我会说中文", "因为我是英国人所以我会说英文"), 2)
         @Assert(leven("hello你好","helle我好"),2)
