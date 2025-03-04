@@ -59,7 +59,8 @@ leven4cj = { git = "https://gitcode.com/Cangjie-TPC/leven4cj.git", branch = "0.5
 ### 3.3 接口介绍
 |  函数   |  介绍  |
 |  :----:  | :----:  |
-|  leven(String, String) : Int64  | 计算两个字符串的距离 |
+|  leven(firstString, secondString) : Int64  | 计算两个字符串的距离 |
+|  leven(firstString, secondString, substituteMatrix) : Float64  | 计算两个字符串的距离, 可以自定义替换矩阵|
 ### 3.4 功能示例
 
 #### 3.4.1 测量两个纯英文字符串之间的差异
