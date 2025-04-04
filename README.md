@@ -54,12 +54,10 @@ cjpm build
 在cjpm.toml文件中添加下面这句话，执行`cjpm update`即可使用
 ```shell
 [dependencies]
-leven4cj = { git = "https://gitcode.com/Cangjie-TPC/leven4cj.git", branch = "0.58.3" }
+  leven4cj = { git = "https://gitcode.com/Cangjie-TPC/leven4cj.git" }
 ```
 ### 3.3 接口介绍
-|  函数   |  介绍  |
-|  :----:  | :----:  |
-|  leven(String, String) : Int64  | 计算两个字符串的距离 |
+`leven(String, String):Int64`  计算两个字符串的距离
 ### 3.4 功能示例
 
 #### 3.4.1 测量两个纯英文字符串之间的差异
