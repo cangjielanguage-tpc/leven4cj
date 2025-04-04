@@ -8,6 +8,10 @@ import leven4cj.*
 class levenTest {
     @TestCase
     func test() {
+        @Assert(leven("123","123"),0)
+        @Assert(leven("","123asd"),6)
+        @Assert(leven("123asd",""),6)
+
         @Assert(leven("a","b"),1)
         @Assert(leven("ab","ac"),1)
         @Assert(leven("ac","bc"),1)
