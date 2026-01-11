@@ -1,7 +1,5 @@
 package leven4cj
 
-import std.math.*
-
 public func leven(firstString: String, secondString: String): Int64 {
    
     if (firstString == secondString) {
