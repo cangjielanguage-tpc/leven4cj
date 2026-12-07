@@ -1,4 +1,5 @@
-package leven4cj.test
+// EXEC: cjc %import-path %L -l leven4cj %f --test
+// EXEC: ./main
 
 import std.unittest.*
 import std.unittest.testmacro.*

@@ -3,8 +3,8 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.2-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v1.1.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.2.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
@@ -36,10 +36,12 @@
 ├── doc
 |   └── readme-image
 |
-└── src
-    ├── leven.cj           # 核心代码
-    └── test
-        └── leven_test.cj      # 测试代码
+├── src
+|   └── leven.cj           # 核心代码
+|
+└── test
+    └── LLT                   # LLT测试代码
+        └── leven_test.cj
 ```
 
 ## <img alt="" src="./doc/readme-image/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
@@ -97,7 +99,7 @@ main(): Int64 {
 
 在下述版本验证通过：
 
-    Cangjie Version: 1.0.5, 1.1.0
+    Cangjie Version: 1.2.0
 
 ## <img alt="" src="./doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
 
